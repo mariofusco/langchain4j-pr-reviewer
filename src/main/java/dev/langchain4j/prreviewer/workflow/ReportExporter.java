@@ -8,6 +8,8 @@ import dev.langchain4j.prreviewer.app.ActiveReview;
 import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.model.ApprovalDecision;
 import dev.langchain4j.prreviewer.model.ReviewReport;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
@@ -20,20 +22,27 @@ import org.slf4j.LoggerFactory;
  * Non-AI agent, last of the system: renders the final report with the final cost, and writes {@code report.md} and
  * {@code report.json}, unless the reviewer rejected it. Nothing is ever written to GitHub.
  */
+@ApplicationScoped
 public class ReportExporter {
 
     private static final Logger LOG = LoggerFactory.getLogger(ReportExporter.class);
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
 
+    @Inject
+    ActiveReview review;
+
+    @Inject
+    ReportAssembler assembler;
+
     @Agent(name = "reportExporter", description = "Writes the final report to report.md and report.json",
             outputKey = Keys.FINAL_REPORT)
-    public static ReviewReport export(AgenticScope scope, ReviewReport reviewReport, ApprovalDecision approval) {
-        ReviewReport report = ReportAssembler.assemble(scope);
+    public ReviewReport export(AgenticScope scope, ReviewReport reviewReport, ApprovalDecision approval) {
+        ReviewReport report = assembler.assemble(scope);
         if (approval.decision() == ApprovalDecision.Decision.REJECTED) {
             LOG.info("The reviewer rejected the report: nothing is written");
             return report;
         }
-        Path dir = ActiveReview.get().current().orElseThrow().outputDir();
+        Path dir = review.current().orElseThrow().outputDir();
         try {
             Files.createDirectories(dir);
             Files.writeString(dir.resolve("report.md"), report.markdown(), StandardCharsets.UTF_8);

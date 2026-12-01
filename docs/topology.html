@@ -19,6 +19,7 @@
     --c-rtr: #dc2626;
     --c-star: #ca8a04;
     --c-tool: #e74694;
+    --c-decision: #0d9488;
     --bg: #f8faf9;
     --bg2: #f0f4f2;
     --fg: #1a1a2e;
@@ -107,6 +108,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 .topology-badge.rtr   { background:var(--c-rtr); }
 .topology-badge.star  { background:var(--c-star); }
 .topology-badge.tool  { background:var(--c-tool); }
+.topology-badge.decision { background:var(--c-decision); }
 
 .node-border-ai    { border-left:3px solid var(--c-ai); }
 .node-border-nonai { border-left:3px solid var(--c-nonai); }
@@ -116,6 +118,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 .node-border-loop  { border-left:3px solid var(--c-loop); }
 .node-border-rtr   { border-left:3px solid var(--c-rtr); }
 .node-border-star  { border-left:3px solid var(--c-star); }
+.node-border-decision { border-left:3px solid var(--c-decision); }
 
 .async-badge { font-size:9px; background:#fef3c7; color:#92400e; padding:0 5px;
                border-radius:3px; border:1px solid #fcd34d; }
@@ -130,6 +133,9 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
                    margin-bottom:4px; white-space:nowrap; }
 
 .loop-info { display:flex; gap:6px; margin-top:4px; flex-wrap:wrap; }
+.activation-info { display:flex; margin-top:4px; }
+.activation-tag { font-size:10px; background:#fef3c7; color:#92400e;
+                  padding:0 6px; border-radius:3px; border:1px solid #fcd34d; white-space:nowrap; }
 .loop-tag { font-size:10px; background:#ede9fe; color:#5b21b6;
             padding:0 6px; border-radius:3px; border:1px solid #c4b5fd; }
 
@@ -231,12 +237,17 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 .bar-rtr   { background:var(--c-rtr); }
 .bar-star  { background:var(--c-star); }
 .bar-tool  { background:var(--c-tool); }
+.bar-decision { background:var(--c-decision); }
 
 .wf-io { font-size:11px; color:var(--fg3); white-space:nowrap; }
 
 .iter-tag { font-size:9px; background:#ede9fe; color:#5b21b6;
             padding:0 5px; border-radius:3px; border:1px solid #c4b5fd;
             font-weight:600; white-space:nowrap; }
+.skip-tag { font-size:9px; background:var(--bg2); color:var(--fg3);
+            padding:0 5px; border-radius:3px; border:1px solid var(--brd);
+            font-weight:600; white-space:nowrap; }
+.skipped-row { opacity:.65; }
 
 /* ---- Tooltip ---- */
 .tt-trigger { position:relative; cursor:help; }
@@ -296,9 +307,9 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 <div class="legend-item"><div class="legend-dot" style="background:#e63946"></div><span>designFindings</span></div>
 <div class="legend-item"><div class="legend-dot" style="background:#457b9d"></div><span>testFindings</span></div>
 <div class="legend-item"><div class="legend-dot" style="background:#2a9d8f"></div><span>docsFindings</span></div>
-<div class="legend-item"><div class="legend-dot" style="background:#e9c46a"></div><span>diffChunk</span></div>
-<div class="legend-item"><div class="legend-dot" style="background:#7b2d8e"></div><span>chunkFindings</span></div>
-<div class="legend-item"><div class="legend-dot" style="background:#f4a261"></div><span>ChunkReview</span></div>
+<div class="legend-item"><div class="legend-dot" style="background:#e9c46a"></div><span>chunkFindings</span></div>
+<div class="legend-item"><div class="legend-dot" style="background:#7b2d8e"></div><span>ChunkReview</span></div>
+<div class="legend-item"><div class="legend-dot" style="background:#f4a261"></div><span>diffChunk</span></div>
 <div class="legend-item"><div class="legend-dot" style="background:#264653"></div><span>findings</span></div>
 <div class="legend-item"><div class="legend-dot" style="background:#d62828"></div><span>reviewReport</span></div>
 <div class="legend-item"><div class="legend-dot" style="background:#6a994e"></div><span>contestedFinding</span></div>
@@ -322,7 +333,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 <button class="df-toggle" onclick="toggleDataFlow()">Toggle Edges</button></div>
 <div class="topology-scroll">
 <div class="org-tree" style="position:relative">
-<svg id="df-svg" class="df-svg"><defs><marker id="ah-2043318858" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-106915853" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-3357091" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-1249474914" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-838585206" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-1286112154" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker><marker id="ah-90739477" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#264653"/></marker><marker id="ah-97043758" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d62828"/></marker><marker id="ah-168705435" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a994e"/></marker><marker id="ah-746212363" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bc6c25"/></marker><marker id="ah-347458372" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-618884444" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-46861058" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-853477501" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-483882089" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-1620954630" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker><marker id="ah-497898989" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#264653"/></marker><marker id="ah-859310318" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d62828"/></marker><marker id="ah-1109841643" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a994e"/></marker><marker id="ah-1118794090" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bc6c25"/></marker><marker id="ah-1253351960" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-35769532" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-2132472165" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-1270997352" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-887988119" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-1235707909" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker><marker id="ah-678570486" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#264653"/></marker><marker id="ah-1177594196" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d62828"/></marker><marker id="ah-849659734" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a994e"/></marker><marker id="ah-296958808" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bc6c25"/></marker><marker id="ah-1972510338" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-1722086824" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-1862407429" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-1544916544" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-1413698352" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-2128450754" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker><marker id="ah-1575429909" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#264653"/></marker><marker id="ah-1575429910" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d62828"/></marker><marker id="ah-1575429911" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a994e"/></marker><marker id="ah-907766751" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bc6c25"/></marker><marker id="ah-351160793" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-371160763" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-1669756825" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-271559475" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-189002726" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-1185244739" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker></defs></svg>
+<svg id="df-svg" class="df-svg"><defs><marker id="ah-2043318858" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-106915853" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-3357091" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-1249474914" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-838585206" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-1286112154" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker><marker id="ah-90739477" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#264653"/></marker><marker id="ah-97043758" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d62828"/></marker><marker id="ah-168705435" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a994e"/></marker><marker id="ah-746212363" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bc6c25"/></marker><marker id="ah-347458372" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-618884444" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-46861058" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-853477501" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-483882089" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-1620954630" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker><marker id="ah-497898989" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#264653"/></marker><marker id="ah-859310318" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d62828"/></marker><marker id="ah-1109841643" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a994e"/></marker><marker id="ah-1118794090" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bc6c25"/></marker><marker id="ah-1253351960" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-35769532" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-2132472165" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-887988119" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-1235707909" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-1270997352" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker><marker id="ah-678570486" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#264653"/></marker><marker id="ah-1177594196" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d62828"/></marker><marker id="ah-849659734" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a994e"/></marker><marker id="ah-296958808" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bc6c25"/></marker><marker id="ah-1972510338" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-1722086824" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-1862407429" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-1544916544" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-1413698352" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-2128450754" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker><marker id="ah-1575429909" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#264653"/></marker><marker id="ah-1575429910" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d62828"/></marker><marker id="ah-1575429911" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a994e"/></marker><marker id="ah-907766751" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bc6c25"/></marker><marker id="ah-351160793" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e63946"/></marker><marker id="ah-371160763" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#457b9d"/></marker><marker id="ah-1669756825" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9d8f"/></marker><marker id="ah-271559475" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e9c46a"/></marker><marker id="ah-189002726" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b2d8e"/></marker><marker id="ah-1185244739" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4a261"/></marker></defs></svg>
 <ul>
 <li>
 <div class="node-card node-border-seq" data-agent-id="prReviewSystem" data-output-key="finalReport" data-output-color="#e63946" data-input-keys="prUrl,mode,options">
@@ -647,18 +658,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="diffChunk$13" data-output-key="diffChunk" data-output-color="#e9c46a">
-<div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">diffChunk</span></div>
-<div class="node-details">
-<div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">DiffChunkDeclaration</span></div>
-<div class="node-detail"><span class="nd-label">Desc</span> <span class="nd-value">Declares the chunk key the chunked review binds to each chun...</span></div>
-<div class="node-detail"><span class="nd-label">Returns</span> <span class="nd-value">String</span></div>
-</div>
-<div class="key-flow"><span class="key-pill key-out" style="--kc:#e9c46a">&#8594; diffChunk</span></div>
-</div>
-</li>
-<li>
-<div class="node-card node-border-rtr" data-agent-id="largeDiffGate$14" data-output-key="chunkFindings" data-output-color="#7b2d8e" data-input-keys="diffChunks">
+<div class="node-card node-border-rtr" data-agent-id="largeDiffGate$13" data-output-key="chunkFindings" data-output-color="#e9c46a" data-input-keys="diffChunks">
 <div class="node-card-header"><span class="topology-badge rtr">Router</span><span class="agent-name">largeDiffGate</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">LargeDiffGate</span></div>
@@ -666,12 +666,12 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 <div class="node-detail"><span class="nd-label">Returns</span> <span class="nd-value">RawFinding&gt;&gt;</span></div>
 <div class="node-detail"><span class="nd-label">Planner</span> <span class="nd-value">ConditionalPlanner</span></div>
 </div>
-<div class="key-flow"><span class="key-pill key-in" style="--kc:#bc6c25">&#8592; diffChunks</span><span class="key-pill key-out" style="--kc:#7b2d8e">&#8594; chunkFindings</span></div>
+<div class="key-flow"><span class="key-pill key-in" style="--kc:#bc6c25">&#8592; diffChunks</span><span class="key-pill key-out" style="--kc:#e9c46a">&#8594; chunkFindings</span></div>
 </div>
 <ul>
 <li>
 <div class="condition-label">when: files were left out of the main diff</div>
-<div class="node-card node-border-par" data-agent-id="chunkedReview$0$14" data-output-key="chunkFindings" data-output-color="#7b2d8e" data-input-keys="diffChunks">
+<div class="node-card node-border-par" data-agent-id="chunkedReview$0$13" data-output-key="chunkFindings" data-output-color="#e9c46a" data-input-keys="diffChunks">
 <div class="node-card-header"><span class="topology-badge par">Parallel</span><span class="agent-name">chunkedReview</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ChunkedReview</span></div>
@@ -679,18 +679,18 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 <div class="node-detail"><span class="nd-label">Returns</span> <span class="nd-value">RawFinding&gt;&gt;</span></div>
 <div class="node-detail"><span class="nd-label">Planner</span> <span class="nd-value">ParallelMapperPlanner</span></div>
 </div>
-<div class="key-flow"><span class="key-pill key-in" style="--kc:#bc6c25">&#8592; diffChunks</span><span class="key-pill key-out" style="--kc:#7b2d8e">&#8594; chunkFindings</span></div>
+<div class="key-flow"><span class="key-pill key-in" style="--kc:#bc6c25">&#8592; diffChunks</span><span class="key-pill key-out" style="--kc:#e9c46a">&#8594; chunkFindings</span></div>
 </div>
 <ul>
 <li>
-<div class="node-card node-border-ai" data-agent-id="chunkReviewer$0$0$14" data-output-key="ChunkReview" data-output-color="#f4a261" data-input-keys="diffChunk,prOverview,prSummary">
+<div class="node-card node-border-ai" data-agent-id="chunkReviewer$0$0$13" data-output-key="ChunkReview" data-output-color="#7b2d8e" data-input-keys="diffChunk,prOverview,prSummary">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">chunkReviewer</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ChunkReviewer</span></div>
 <div class="node-detail"><span class="nd-label">Desc</span> <span class="nd-value">Reviews one chunk of a very large diff for correctness and s...</span></div>
 <div class="node-detail"><span class="nd-label">Returns</span> <span class="nd-value">List</span></div>
 </div>
-<div class="key-flow"><span class="key-pill key-in" style="--kc:#e9c46a">&#8592; diffChunk</span><span class="key-pill key-in" style="--kc:#6a994e">&#8592; prOverview</span><span class="key-pill key-in" style="--kc:#e63946">&#8592; prSummary</span><span class="key-pill key-out" style="--kc:#f4a261">&#8594; ChunkReview</span></div>
+<div class="key-flow"><span class="key-pill key-in" style="--kc:#f4a261">&#8592; diffChunk</span><span class="key-pill key-in" style="--kc:#6a994e">&#8592; prOverview</span><span class="key-pill key-in" style="--kc:#e63946">&#8592; prSummary</span><span class="key-pill key-out" style="--kc:#7b2d8e">&#8594; ChunkReview</span></div>
 </div>
 </li>
 </ul>
@@ -698,7 +698,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="findingsConsolidator$15" data-output-key="findings" data-output-color="#264653" data-input-keys="@AgenticScope,options">
+<div class="node-card node-border-nonai" data-agent-id="findingsConsolidator$14" data-output-key="findings" data-output-color="#264653" data-input-keys="@AgenticScope,options">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">findingsConsolidator</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">FindingsConsolidator</span></div>
@@ -709,7 +709,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-loop" data-agent-id="reviewRevisionLoop$16" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="findings">
+<div class="node-card node-border-loop" data-agent-id="reviewRevisionLoop$15" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="findings">
 <div class="node-card-header"><span class="topology-badge loop">Loop</span><span class="agent-name">reviewRevisionLoop</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ReviewRevisionLoop</span></div>
@@ -722,7 +722,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 <ul>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="applyHumanFeedback$0$16" data-output-key="findings" data-output-color="#264653" data-input-keys="@AgenticScope,findings,options">
+<div class="node-card node-border-nonai" data-agent-id="applyHumanFeedback$0$15" data-output-key="findings" data-output-color="#264653" data-input-keys="@AgenticScope,findings,options">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">applyHumanFeedback</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ApplyHumanFeedback</span></div>
@@ -733,7 +733,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-rtr" data-agent-id="debateGate$1$16" data-output-key="findings" data-output-color="#264653" data-input-keys="findings">
+<div class="node-card node-border-rtr" data-agent-id="debateGate$1$15" data-output-key="findings" data-output-color="#264653" data-input-keys="findings">
 <div class="node-card-header"><span class="topology-badge rtr">Router</span><span class="agent-name">debateGate</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">DebateGate</span></div>
@@ -746,7 +746,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 <ul>
 <li>
 <div class="condition-label">when: contested findings within the cost cap</div>
-<div class="node-card node-border-loop" data-agent-id="contestedDebates$0$1$16" data-output-key="findings" data-output-color="#264653" data-input-keys="findings">
+<div class="node-card node-border-loop" data-agent-id="contestedDebates$0$1$15" data-output-key="findings" data-output-color="#264653" data-input-keys="findings">
 <div class="node-card-header"><span class="topology-badge loop">Loop</span><span class="agent-name">contestedDebates</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ContestedDebates</span></div>
@@ -759,7 +759,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 <ul>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="nextContested$0$0$1$16" data-output-key="contestedFinding" data-output-color="#6a994e" data-input-keys="@AgenticScope,findings">
+<div class="node-card node-border-nonai" data-agent-id="nextContested$0$0$1$15" data-output-key="contestedFinding" data-output-color="#6a994e" data-input-keys="@AgenticScope,findings">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">nextContested</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">NextContested</span></div>
@@ -770,7 +770,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="contestedDiff$1$0$1$16" data-output-key="contestedDiff" data-output-color="#bc6c25" data-input-keys="@AgenticScope">
+<div class="node-card node-border-nonai" data-agent-id="contestedDiff$1$0$1$15" data-output-key="contestedDiff" data-output-color="#bc6c25" data-input-keys="@AgenticScope">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">contestedDiff</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ContestedDiffProjection</span></div>
@@ -781,7 +781,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="debateContext$2$0$1$16" data-output-key="debateContext" data-output-color="#e63946" data-input-keys="@AgenticScope">
+<div class="node-card node-border-nonai" data-agent-id="debateContext$2$0$1$15" data-output-key="debateContext" data-output-color="#e63946" data-input-keys="@AgenticScope">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">debateContext</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">DebateContextProjection</span></div>
@@ -792,7 +792,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-star" data-agent-id="findingDebate$3$0$1$16" data-output-key="debateVerdict" data-output-color="#457b9d" data-input-keys="contestedFinding">
+<div class="node-card node-border-star" data-agent-id="findingDebate$3$0$1$15" data-output-key="debateVerdict" data-output-color="#457b9d" data-input-keys="contestedFinding">
 <div class="node-card-header"><span class="topology-badge star">Star</span><span class="agent-name">findingDebate</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">FindingDebate</span></div>
@@ -804,7 +804,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 <ul>
 <li>
-<div class="node-card node-border-ai" data-agent-id="findingProsecutor$0$3$0$1$16" data-output-key="prosecution" data-output-color="#2a9d8f" data-input-keys="contestedFinding,prOverview,contestedDiff,reviewerGuidance,debateContext">
+<div class="node-card node-border-ai" data-agent-id="findingProsecutor$0$3$0$1$15" data-output-key="prosecution" data-output-color="#2a9d8f" data-input-keys="contestedFinding,prOverview,contestedDiff,reviewerGuidance,debateContext">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">findingProsecutor</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">FindingProsecutor</span></div>
@@ -815,7 +815,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-ai" data-agent-id="findingDefender$1$3$0$1$16" data-output-key="defense" data-output-color="#e9c46a" data-input-keys="contestedFinding,prOverview,contestedDiff,reviewerGuidance,debateContext">
+<div class="node-card node-border-ai" data-agent-id="findingDefender$1$3$0$1$15" data-output-key="defense" data-output-color="#e9c46a" data-input-keys="contestedFinding,prOverview,contestedDiff,reviewerGuidance,debateContext">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">findingDefender</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">FindingDefender</span></div>
@@ -826,7 +826,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-ai" data-agent-id="debateJudge$2$3$0$1$16" data-output-key="debateVerdict" data-output-color="#457b9d" data-input-keys="contestedFinding,debateContext">
+<div class="node-card node-border-ai" data-agent-id="debateJudge$2$3$0$1$15" data-output-key="debateVerdict" data-output-color="#457b9d" data-input-keys="contestedFinding,debateContext">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">debateJudge</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">DebateJudge</span></div>
@@ -839,7 +839,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="applyDebateVerdict$4$0$1$16" data-output-key="findings" data-output-color="#264653" data-input-keys="contestedFinding,debateVerdict,findings">
+<div class="node-card node-border-nonai" data-agent-id="applyDebateVerdict$4$0$1$15" data-output-key="findings" data-output-color="#264653" data-input-keys="contestedFinding,debateVerdict,findings">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">applyDebateVerdict</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ApplyDebateVerdict</span></div>
@@ -854,7 +854,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="debateBudgetGuard$2$16" data-output-key="findings" data-output-color="#264653" data-input-keys="@AgenticScope,findings">
+<div class="node-card node-border-nonai" data-agent-id="debateBudgetGuard$2$15" data-output-key="findings" data-output-color="#264653" data-input-keys="@AgenticScope,findings">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">debateBudgetGuard</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">DebateBudgetGuard</span></div>
@@ -865,7 +865,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="activeFindingsSelector$3$16" data-output-key="activeFindings" data-output-color="#7b2d8e" data-input-keys="findings">
+<div class="node-card node-border-nonai" data-agent-id="activeFindingsSelector$3$15" data-output-key="activeFindings" data-output-color="#7b2d8e" data-input-keys="findings">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">activeFindingsSelector</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ActiveFindingsSelector</span></div>
@@ -876,7 +876,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-ai" data-agent-id="scorer$4$16" data-output-key="scoreCard" data-output-color="#f4a261" data-input-keys="prOverview,prSummary,usefulness,activeFindings,reviewerGuidance">
+<div class="node-card node-border-ai" data-agent-id="scorer$4$15" data-output-key="scoreCard" data-output-color="#f4a261" data-input-keys="prOverview,prSummary,usefulness,activeFindings,reviewerGuidance">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">scorer</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">Scorer</span></div>
@@ -887,7 +887,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-rtr" data-agent-id="votingGate$5$16" data-output-key="scoreCard" data-output-color="#f4a261" data-input-keys="scoreCard">
+<div class="node-card node-border-rtr" data-agent-id="votingGate$5$15" data-output-key="scoreCard" data-output-color="#f4a261" data-input-keys="scoreCard">
 <div class="node-card-header"><span class="topology-badge rtr">Router</span><span class="agent-name">votingGate</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">VotingGate</span></div>
@@ -900,7 +900,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 <ul>
 <li>
 <div class="condition-label">when: borderline score card within the cost cap</div>
-<div class="node-card node-border-par" data-agent-id="scoreVoting$0$5$16" data-output-key="scoreCard" data-output-color="#f4a261" data-input-keys="activeFindings">
+<div class="node-card node-border-par" data-agent-id="scoreVoting$0$5$15" data-output-key="scoreCard" data-output-color="#f4a261" data-input-keys="activeFindings">
 <div class="node-card-header"><span class="topology-badge par">Parallel</span><span class="agent-name">scoreVoting</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ScoreVoting</span></div>
@@ -912,7 +912,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 <ul>
 <li>
-<div class="node-card node-border-ai" data-agent-id="neutralScorer$0$0$5$16" data-output-key="scoreVote1" data-output-color="#264653" data-input-keys="prOverview,prSummary,usefulness,activeFindings,reviewerGuidance">
+<div class="node-card node-border-ai" data-agent-id="neutralScorer$0$0$5$15" data-output-key="scoreVote1" data-output-color="#264653" data-input-keys="prOverview,prSummary,usefulness,activeFindings,reviewerGuidance">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">neutralScorer</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">NeutralScorer</span></div>
@@ -923,7 +923,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-ai" data-agent-id="skepticalScorer$1$0$5$16" data-output-key="scoreVote2" data-output-color="#d62828" data-input-keys="prOverview,prSummary,usefulness,activeFindings,reviewerGuidance">
+<div class="node-card node-border-ai" data-agent-id="skepticalScorer$1$0$5$15" data-output-key="scoreVote2" data-output-color="#d62828" data-input-keys="prOverview,prSummary,usefulness,activeFindings,reviewerGuidance">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">skepticalScorer</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">SkepticalScorer</span></div>
@@ -934,7 +934,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-ai" data-agent-id="lenientScorer$2$0$5$16" data-output-key="scoreVote3" data-output-color="#6a994e" data-input-keys="prOverview,prSummary,usefulness,activeFindings,reviewerGuidance">
+<div class="node-card node-border-ai" data-agent-id="lenientScorer$2$0$5$15" data-output-key="scoreVote3" data-output-color="#6a994e" data-input-keys="prOverview,prSummary,usefulness,activeFindings,reviewerGuidance">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">lenientScorer</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">LenientScorer</span></div>
@@ -949,7 +949,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="scoreCalibrator$6$16" data-output-key="scores" data-output-color="#bc6c25" data-input-keys="@AgenticScope,scoreCard,activeFindings,diffStats,prSummary">
+<div class="node-card node-border-nonai" data-agent-id="scoreCalibrator$6$15" data-output-key="scores" data-output-color="#bc6c25" data-input-keys="@AgenticScope,scoreCard,activeFindings,diffStats,prSummary">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">scoreCalibrator</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ScoreCalibrator</span></div>
@@ -960,7 +960,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="verdict$7$16" data-output-key="verdict" data-output-color="#e63946" data-input-keys="@AgenticScope">
+<div class="node-card node-border-nonai" data-agent-id="verdict$7$15" data-output-key="verdict" data-output-color="#e63946" data-input-keys="@AgenticScope">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">verdict</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">VerdictProjection</span></div>
@@ -971,7 +971,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="verdictReasoning$8$16" data-output-key="verdictReasoning" data-output-color="#457b9d" data-input-keys="@AgenticScope">
+<div class="node-card node-border-nonai" data-agent-id="verdictReasoning$8$15" data-output-key="verdictReasoning" data-output-color="#457b9d" data-input-keys="@AgenticScope">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">verdictReasoning</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">VerdictReasoningProjection</span></div>
@@ -982,7 +982,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="limitations$9$16" data-output-key="limitations" data-output-color="#2a9d8f" data-input-keys="@AgenticScope">
+<div class="node-card node-border-nonai" data-agent-id="limitations$9$15" data-output-key="limitations" data-output-color="#2a9d8f" data-input-keys="@AgenticScope">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">limitations</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">LimitationsProjection</span></div>
@@ -993,7 +993,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-loop" data-agent-id="reportQualityLoop$10$16" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="scores">
+<div class="node-card node-border-loop" data-agent-id="reportQualityLoop$10$15" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="scores">
 <div class="node-card-header"><span class="topology-badge loop">Loop</span><span class="agent-name">reportQualityLoop</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ReportQualityLoop</span></div>
@@ -1006,7 +1006,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 <ul>
 <li>
-<div class="node-card node-border-ai" data-agent-id="reportWriter$0$10$16" data-output-key="reportDraft" data-output-color="#e9c46a" data-input-keys="prOverview,prSummary,usefulness,activeFindings,scores,verdict,verdictReasoning,limitations,reviewerGuidance,reportDraft,reportCritique">
+<div class="node-card node-border-ai" data-agent-id="reportWriter$0$10$15" data-output-key="reportDraft" data-output-color="#e9c46a" data-input-keys="prOverview,prSummary,usefulness,activeFindings,scores,verdict,verdictReasoning,limitations,reviewerGuidance,reportDraft,reportCritique">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">reportWriter</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ReportWriter</span></div>
@@ -1017,7 +1017,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="reportAssembler$1$10$16" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="@AgenticScope,pullRequest,reportDraft,activeFindings,scores,verdict,verdictReasoning">
+<div class="node-card node-border-nonai" data-agent-id="reportAssembler$1$10$15" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="@AgenticScope,pullRequest,reportDraft,activeFindings,scores,verdict,verdictReasoning">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">reportAssembler</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ReportAssembler</span></div>
@@ -1028,7 +1028,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-ai" data-agent-id="reportCritic$2$10$16" data-output-key="reportCritique" data-output-color="#7b2d8e" data-input-keys="reviewReport,activeFindings">
+<div class="node-card node-border-ai" data-agent-id="reportCritic$2$10$15" data-output-key="reportCritique" data-output-color="#7b2d8e" data-input-keys="reviewReport,activeFindings">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">reportCritic</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ReportCritic</span></div>
@@ -1041,7 +1041,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul>
 </li>
 <li>
-<div class="node-card node-border-rtr" data-agent-id="approvalGate$11$16" data-output-key="approval" data-output-color="#f4a261" data-input-keys="mode">
+<div class="node-card node-border-rtr" data-agent-id="approvalGate$11$15" data-output-key="approval" data-output-color="#f4a261" data-input-keys="mode">
 <div class="node-card-header"><span class="topology-badge rtr">Router</span><span class="agent-name">approvalGate</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ApprovalGate</span></div>
@@ -1054,7 +1054,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 <ul>
 <li>
 <div class="condition-label">when: interactive mode</div>
-<div class="node-card node-border-nonai" data-agent-id="humanApproval$0$11$16" data-output-key="approval" data-output-color="#f4a261" data-input-keys="reviewReport,findings,options">
+<div class="node-card node-border-nonai" data-agent-id="humanApproval$0$11$15" data-output-key="approval" data-output-color="#f4a261" data-input-keys="reviewReport,findings,options">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">humanApproval</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">HumanApproval</span></div>
@@ -1066,7 +1066,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </li>
 <li>
 <div class="condition-label">when: automatic mode</div>
-<div class="node-card node-border-nonai" data-agent-id="autoApproval$1$11$16" data-output-key="approval" data-output-color="#f4a261">
+<div class="node-card node-border-nonai" data-agent-id="autoApproval$1$11$15" data-output-key="approval" data-output-color="#f4a261">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">autoApproval</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">AutoApproval</span></div>
@@ -1081,7 +1081,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul>
 </li>
 <li>
-<div class="node-card node-border-rtr" data-agent-id="finalizerGate$17" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="approval">
+<div class="node-card node-border-rtr" data-agent-id="finalizerGate$16" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="approval">
 <div class="node-card-header"><span class="topology-badge rtr">Router</span><span class="agent-name">finalizerGate</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">FinalizerGate</span></div>
@@ -1094,7 +1094,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 <ul>
 <li>
 <div class="condition-label">when: edits requested, or contest after the last round</div>
-<div class="node-card node-border-seq" data-agent-id="finalization$0$17" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="approval">
+<div class="node-card node-border-seq" data-agent-id="finalization$0$16" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="approval">
 <div class="node-card-header"><span class="topology-badge seq">Sequence</span><span class="agent-name">finalization</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">Finalization</span></div>
@@ -1106,7 +1106,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 <ul>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="applyFinalFeedback$0$0$17" data-output-key="activeFindings" data-output-color="#7b2d8e" data-input-keys="@AgenticScope,findings,approval">
+<div class="node-card node-border-nonai" data-agent-id="applyFinalFeedback$0$0$16" data-output-key="activeFindings" data-output-color="#7b2d8e" data-input-keys="@AgenticScope,findings,approval">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">applyFinalFeedback</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ApplyFinalFeedback</span></div>
@@ -1117,7 +1117,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="scoreCalibrator$1$0$17" data-output-key="scores" data-output-color="#bc6c25" data-input-keys="@AgenticScope,scoreCard,activeFindings,diffStats,prSummary">
+<div class="node-card node-border-nonai" data-agent-id="scoreCalibrator$1$0$16" data-output-key="scores" data-output-color="#bc6c25" data-input-keys="@AgenticScope,scoreCard,activeFindings,diffStats,prSummary">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">scoreCalibrator</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ScoreCalibrator</span></div>
@@ -1128,7 +1128,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-ai" data-agent-id="reportFinalizer$2$0$17" data-output-key="reportDraft" data-output-color="#e9c46a" data-input-keys="approval,reportDraft,activeFindings">
+<div class="node-card node-border-ai" data-agent-id="reportFinalizer$2$0$16" data-output-key="reportDraft" data-output-color="#e9c46a" data-input-keys="approval,reportDraft,activeFindings">
 <div class="node-card-header"><span class="topology-badge ai">AI</span><span class="agent-name">reportFinalizer</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ReportFinalizer</span></div>
@@ -1139,7 +1139,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </div>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="reportAssembler$3$0$17" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="@AgenticScope,pullRequest,reportDraft,activeFindings,scores,verdict,verdictReasoning">
+<div class="node-card node-border-nonai" data-agent-id="reportAssembler$3$0$16" data-output-key="reviewReport" data-output-color="#d62828" data-input-keys="@AgenticScope,pullRequest,reportDraft,activeFindings,scores,verdict,verdictReasoning">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">reportAssembler</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ReportAssembler</span></div>
@@ -1154,7 +1154,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul>
 </li>
 <li>
-<div class="node-card node-border-nonai" data-agent-id="reportExporter$18" data-output-key="finalReport" data-output-color="#e63946" data-input-keys="@AgenticScope,reviewReport,approval">
+<div class="node-card node-border-nonai" data-agent-id="reportExporter$17" data-output-key="finalReport" data-output-color="#e63946" data-input-keys="@AgenticScope,reviewReport,approval">
 <div class="node-card-header"><span class="topology-badge nonai">Action</span><span class="agent-name">reportExporter</span></div>
 <div class="node-details">
 <div class="node-detail"><span class="nd-label">Type</span> <span class="nd-value">ReportExporter</span></div>
@@ -1169,7 +1169,7 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,
 </ul></div>
 </div>
 </section>
-<footer class="footer">Generated by LangChain4j at 2026-10-15 15:09:54</footer>
+<footer class="footer">Generated by LangChain4j at 2026-12-01 11:53:38</footer>
 </main>
 <script>
 function toggle(id) {

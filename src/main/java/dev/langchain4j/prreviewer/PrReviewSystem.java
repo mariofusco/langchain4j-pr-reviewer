@@ -20,7 +20,6 @@ import dev.langchain4j.prreviewer.model.ReviewReport;
 import dev.langchain4j.prreviewer.workflow.ClarificationGate;
 import dev.langchain4j.prreviewer.workflow.ContextGate;
 import dev.langchain4j.prreviewer.workflow.CoverageFloor;
-import dev.langchain4j.prreviewer.workflow.DiffChunkDeclaration;
 import dev.langchain4j.prreviewer.workflow.DiffChunksProjection;
 import dev.langchain4j.prreviewer.workflow.DiffTextProjection;
 import dev.langchain4j.prreviewer.workflow.FinalizerGate;
@@ -55,7 +54,6 @@ public interface PrReviewSystem extends MonitoredAgent {
                 UsefulnessAssessor.class,
                 ReviewPanel.class,
                 CoverageFloor.class,
-                DiffChunkDeclaration.class,
                 LargeDiffGate.class,
                 FindingsConsolidator.class,
                 ReviewRevisionLoop.class,

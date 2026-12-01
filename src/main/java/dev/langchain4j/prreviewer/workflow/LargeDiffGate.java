@@ -6,6 +6,7 @@ import dev.langchain4j.prreviewer.app.ActiveReview;
 import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.model.RawFinding;
 import dev.langchain4j.prreviewer.model.ReviewOptions;
+import io.quarkiverse.langchain4j.agentic.runtime.CdiBean;
 import java.util.List;
 
 /** Reviews in chunks the files of a very large pull request that did not fit in the main diff. */
@@ -16,12 +17,12 @@ public interface LargeDiffGate {
     List<List<RawFinding>> review(List<String> diffChunks);
 
     @ActivationCondition(value = ChunkedReview.class, description = "files were left out of the main diff")
-    static boolean hasChunks(List<String> diffChunks, ReviewOptions options) {
+    static boolean hasChunks(List<String> diffChunks, ReviewOptions options, @CdiBean ActiveReview review) {
         if (diffChunks.isEmpty()) {
             return false;
         }
-        if (ActiveReview.get().ledger().exceeded(options.maxCostUsd())) {
-            ActiveReview.get().ledger().noteCapSkip("chunked review of " + diffChunks.size() + " left-out parts");
+        if (review.ledger().exceeded(options.maxCostUsd())) {
+            review.ledger().noteCapSkip("chunked review of " + diffChunks.size() + " left-out parts");
             return false;
         }
         return true;

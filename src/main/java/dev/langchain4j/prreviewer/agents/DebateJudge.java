@@ -8,7 +8,6 @@ import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.model.DebateVerdict;
 import dev.langchain4j.prreviewer.model.Finding;
 import dev.langchain4j.prreviewer.model.ModelTier;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -24,8 +23,8 @@ public interface DebateJudge {
     DebateVerdict judge(Finding contestedFinding, String debateContext);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.select(catalog, scope, "debateJudge", ModelTier.STANDARD, ModelTier.PREMIUM,
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.select(scope, "debateJudge", ModelTier.STANDARD, ModelTier.PREMIUM,
                 Escalation::criticalFindingContested);
     }
 }

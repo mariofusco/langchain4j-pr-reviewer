@@ -14,6 +14,7 @@ import dev.langchain4j.prreviewer.config.ReviewDefaults;
 import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.model.ReviewOptions;
 import dev.langchain4j.prreviewer.models.DecisionModels;
+import io.quarkiverse.langchain4j.agentic.runtime.CdiBean;
 import java.util.Map;
 
 /**
@@ -32,10 +33,11 @@ public interface ReviewPanel {
 
     /** Called once per review, with that review's decision model and threshold; at build time, with the defaults. */
     @PlannerSupplier
-    static Planner planner() {
-        ReviewOptions options = ActiveReview.get().current()
+    static Planner planner(@CdiBean ActiveReview review, @CdiBean ReviewDefaults defaults,
+                           @CdiBean DecisionModels models) {
+        ReviewOptions options = review.current()
                 .map(run -> run.request().options())
-                .orElseGet(() -> ReviewDefaults.get().options());
-        return new DecisionRouterPlanner(DecisionModels.get().model(options.decisionModel()), options.routerThreshold());
+                .orElseGet(() -> defaults.options());
+        return new DecisionRouterPlanner(models.model(options.decisionModel()), options.routerThreshold());
     }
 }

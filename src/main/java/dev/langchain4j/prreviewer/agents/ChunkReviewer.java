@@ -7,7 +7,6 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.prreviewer.model.ModelTier;
 import dev.langchain4j.prreviewer.model.PrSummary;
 import dev.langchain4j.prreviewer.model.RawFinding;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -27,7 +26,7 @@ public interface ChunkReviewer {
     List<RawFinding> review(String diffChunk, String prOverview, PrSummary prSummary);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.fixed(catalog, scope, ModelTier.STANDARD);
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.fixed(scope, ModelTier.STANDARD);
     }
 }

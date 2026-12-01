@@ -8,7 +8,6 @@ import dev.langchain4j.prreviewer.github.GitHubTools;
 import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.model.ModelTier;
 import dev.langchain4j.prreviewer.model.PrSummary;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -26,8 +25,8 @@ public interface ContextGatherer {
     String gather(String prOverview, PrSummary prSummary, String diffText);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.selectForTools(catalog, scope, "contextGatherer", ModelTier.ECONOMY, ModelTier.STANDARD,
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.selectForTools(scope, "contextGatherer", ModelTier.ECONOMY, ModelTier.STANDARD,
                 Escalation::riskAtLeastMedium);
     }
 }

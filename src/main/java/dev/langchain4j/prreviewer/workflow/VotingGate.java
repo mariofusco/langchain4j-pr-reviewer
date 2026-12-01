@@ -10,6 +10,7 @@ import dev.langchain4j.prreviewer.model.PrSummary;
 import dev.langchain4j.prreviewer.model.ReviewOptions;
 import dev.langchain4j.prreviewer.model.ScoreCard;
 import dev.langchain4j.prreviewer.scoring.VotingTrigger;
+import io.quarkiverse.langchain4j.agentic.runtime.CdiBean;
 import java.util.List;
 
 /** Asks three independent scorers only when the draft score card is borderline, and only within the cost cap. */
@@ -24,12 +25,13 @@ public interface VotingGate {
                               List<Finding> activeFindings,
                               DiffStats diffStats,
                               PrSummary prSummary,
-                              ReviewOptions options) {
+                              ReviewOptions options,
+                              @CdiBean ActiveReview review) {
         if (!VotingTrigger.isBorderline(scoreCard, activeFindings, diffStats, prSummary)) {
             return false;
         }
-        if (ActiveReview.get().ledger().exceeded(options.maxCostUsd())) {
-            ActiveReview.get().ledger().noteCapSkip("score voting on a borderline review");
+        if (review.ledger().exceeded(options.maxCostUsd())) {
+            review.ledger().noteCapSkip("score voting on a borderline review");
             return false;
         }
         return true;

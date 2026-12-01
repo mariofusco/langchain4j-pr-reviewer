@@ -10,40 +10,50 @@ import dev.langchain4j.prreviewer.model.ModelProvider;
 import dev.langchain4j.prreviewer.model.ModelTier;
 import dev.langchain4j.prreviewer.model.ReviewOptions;
 import dev.langchain4j.prreviewer.observability.CostLedger;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import java.util.function.Predicate;
 
 /**
- * Scope-driven model selection used by the {@code @ChatModelSupplier} of every AI agent: the default tier, escalated
- * when the scope shows evidence for it, unless a tier is forced or the soft cost cap is reached. The provider comes
- * from the review options. The suppliers are also called once while the system is built, with every argument null:
- * then the catalog is looked up and the default provider's base tier returned.
+ * Scope-driven model selection, the {@code @CdiBean} parameter of the {@code @ChatModelSupplier} of every AI agent:
+ * the default tier, escalated when the scope shows evidence for it, unless a tier is forced or the soft cost cap is
+ * reached. The provider comes from the review options. The suppliers are also called once while the system is built,
+ * without a scope: then the default provider's base tier is returned.
  */
-public final class ModelSelection {
+@ApplicationScoped
+public class ModelSelection {
 
-    private ModelSelection() {}
+    @Inject
+    ModelCatalog catalog;
 
-    public static ChatModel fixed(ModelCatalog catalog, AgenticScope scope, ModelTier tier) {
-        return select(catalog, scope, null, tier, tier, s -> false);
+    @Inject
+    ActiveReview review;
+
+    @Inject
+    ReviewDefaults defaults;
+
+    public ChatModel fixed(AgenticScope scope, ModelTier tier) {
+        return select(scope, null, tier, tier, s -> false);
     }
 
     /** Like {@link #fixed}, for an agent that calls tools. */
-    public static ChatModel fixedForTools(ModelCatalog catalog, AgenticScope scope, ModelTier tier) {
-        return selectForTools(catalog, scope, null, tier, tier, s -> false);
+    public ChatModel fixedForTools(AgenticScope scope, ModelTier tier) {
+        return selectForTools(scope, null, tier, tier, s -> false);
     }
 
-    public static ChatModel select(ModelCatalog catalog, AgenticScope scope, String agent, ModelTier base,
-                                   ModelTier escalated, Predicate<AgenticScope> trigger) {
-        return catalog(catalog).chatModel(provider(scope), tier(scope, agent, base, escalated, trigger));
+    public ChatModel select(AgenticScope scope, String agent, ModelTier base, ModelTier escalated,
+                            Predicate<AgenticScope> trigger) {
+        return catalog.chatModel(provider(scope), tier(scope, agent, base, escalated, trigger));
     }
 
     /** Like {@link #select}, for an agent that calls tools. */
-    public static ChatModel selectForTools(ModelCatalog catalog, AgenticScope scope, String agent, ModelTier base,
-                                           ModelTier escalated, Predicate<AgenticScope> trigger) {
-        return catalog(catalog).toolModel(provider(scope), tier(scope, agent, base, escalated, trigger));
+    public ChatModel selectForTools(AgenticScope scope, String agent, ModelTier base, ModelTier escalated,
+                                    Predicate<AgenticScope> trigger) {
+        return catalog.toolModel(provider(scope), tier(scope, agent, base, escalated, trigger));
     }
 
-    static ModelTier tier(AgenticScope scope, String agent, ModelTier base, ModelTier escalated,
-                          Predicate<AgenticScope> trigger) {
+    ModelTier tier(AgenticScope scope, String agent, ModelTier base, ModelTier escalated,
+                   Predicate<AgenticScope> trigger) {
         if (scope == null) {
             return base;
         }
@@ -54,7 +64,7 @@ public final class ModelSelection {
         if (escalated == base || !trigger.test(scope)) {
             return base;
         }
-        CostLedger ledger = ActiveReview.get().ledger();
+        CostLedger ledger = review.ledger();
         if (options != null && ledger.exceeded(options.maxCostUsd())) {
             ledger.noteCapSkip("model escalation of " + agent);
             return base;
@@ -62,12 +72,8 @@ public final class ModelSelection {
         return escalated;
     }
 
-    private static ModelProvider provider(AgenticScope scope) {
+    private ModelProvider provider(AgenticScope scope) {
         ReviewOptions options = scope == null ? null : ScopeState.read(scope, Keys.OPTIONS);
-        return options != null ? options.provider() : ReviewDefaults.get().options().provider();
-    }
-
-    private static ModelCatalog catalog(ModelCatalog catalog) {
-        return catalog != null ? catalog : ModelCatalog.get();
+        return options != null ? options.provider() : defaults.options().provider();
     }
 }

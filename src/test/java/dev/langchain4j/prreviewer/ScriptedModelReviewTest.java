@@ -80,7 +80,7 @@ class ScriptedModelReviewTest {
         assertThat(calls).allSatisfy(call -> {
             assertThat(call.system() + call.user()).doesNotContain("{{");
         });
-        // the parallel mapper hands each chunk to its reviewer, not the empty value the declaration writes
+        // the parallel mapper hands each chunk to its reviewer
         assertThat(calls).filteredOn(c -> c.task().equals("chunkReviewer"))
                 .allSatisfy(c -> assertThat(c.user()).contains("### File: "));
         // the five reviewers share one short system prompt carrying the guard; the untrusted bundle is in the user message

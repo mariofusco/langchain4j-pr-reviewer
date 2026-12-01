@@ -10,7 +10,6 @@ import dev.langchain4j.prreviewer.model.ModelTier;
 import dev.langchain4j.prreviewer.model.PrSummary;
 import dev.langchain4j.prreviewer.model.ScoreCard;
 import dev.langchain4j.prreviewer.model.UsefulnessAssessment;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -29,7 +28,7 @@ public interface LenientScorer {
                     String reviewerGuidance);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.fixed(catalog, scope, ModelTier.ECONOMY);
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.fixed(scope, ModelTier.ECONOMY);
     }
 }

@@ -2,7 +2,6 @@ package dev.langchain4j.prreviewer.github;
 
 import dev.langchain4j.prreviewer.model.Commit;
 import dev.langchain4j.prreviewer.model.PrRef;
-import io.quarkus.arc.Arc;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -14,11 +13,6 @@ import java.util.stream.Stream;
  * construction.
  */
 public interface GitHubReads {
-
-    /** For static agent methods, which cannot have collaborators injected. */
-    static GitHubReads get() {
-        return Arc.container().instance(GitHubReads.class).get();
-    }
 
     // --- the deterministic fetch of the reviewed pull request
 

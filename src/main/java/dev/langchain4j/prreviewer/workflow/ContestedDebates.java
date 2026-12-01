@@ -8,6 +8,7 @@ import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.keys.ScopeState;
 import dev.langchain4j.prreviewer.model.Finding;
 import dev.langchain4j.prreviewer.model.ReviewOptions;
+import io.quarkiverse.langchain4j.agentic.runtime.CdiBean;
 import java.util.List;
 
 /**
@@ -23,8 +24,8 @@ public interface ContestedDebates {
     List<Finding> debate(List<Finding> findings);
 
     @ExitCondition(testExitAtLoopEnd = true, description = "no contested finding left, or cost cap reached")
-    static boolean exit(AgenticScope scope, ReviewOptions options) {
+    static boolean exit(AgenticScope scope, ReviewOptions options, @CdiBean ActiveReview review) {
         List<Finding> queue = ScopeState.read(scope, Keys.CONTESTED_FINDINGS);
-        return queue.isEmpty() || ActiveReview.get().ledger().exceeded(options.maxCostUsd());
+        return queue.isEmpty() || review.ledger().exceeded(options.maxCostUsd());
     }
 }

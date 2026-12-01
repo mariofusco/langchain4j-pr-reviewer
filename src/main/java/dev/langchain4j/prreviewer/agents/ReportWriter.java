@@ -13,7 +13,6 @@ import dev.langchain4j.prreviewer.model.ReportDraft;
 import dev.langchain4j.prreviewer.model.Scores;
 import dev.langchain4j.prreviewer.model.UsefulnessAssessment;
 import dev.langchain4j.prreviewer.model.Verdict;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -40,8 +39,8 @@ public interface ReportWriter {
                       Critique reportCritique);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.select(catalog, scope, "reportWriter", ModelTier.STANDARD, ModelTier.PREMIUM,
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.select(scope, "reportWriter", ModelTier.STANDARD, ModelTier.PREMIUM,
                 Escalation::previousDraftCriticized);
     }
 }

@@ -4,8 +4,6 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.prreviewer.model.ModelProvider;
 import dev.langchain4j.prreviewer.model.ModelTier;
 import io.quarkiverse.langchain4j.ModelName;
-import io.quarkus.arc.Arc;
-import io.quarkus.arc.Unremovable;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Any;
 import jakarta.enterprise.inject.Instance;
@@ -17,16 +15,11 @@ import org.eclipse.microprofile.config.ConfigProvider;
  * ({@code anthropic-economy}, ..., {@code enmaas-premium-tools}).
  */
 @ApplicationScoped
-@Unremovable
 public class ModelCatalog {
 
     @Inject
     @Any
     Instance<ChatModel> models;
-
-    public static ModelCatalog get() {
-        return Arc.container().instance(ModelCatalog.class).get();
-    }
 
     public ChatModel chatModel(ModelProvider provider, ModelTier tier) {
         return models.select(ModelName.Literal.of(provider.configName(tier))).get();

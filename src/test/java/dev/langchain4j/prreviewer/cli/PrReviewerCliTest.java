@@ -40,7 +40,7 @@ class PrReviewerCliTest {
 
         assertThat(result.exitCode()).isZero();
         assertThat(result.getOutput()).contains("Models").contains("Budgets")
-                .contains("(default: anthropic)").contains("(default: 2.0)");
+                .contains("(default: enmaas)").contains("(default: 2.0)");
     }
 
     @Test

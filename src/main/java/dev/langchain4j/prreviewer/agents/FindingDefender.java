@@ -8,7 +8,6 @@ import dev.langchain4j.prreviewer.github.GitHubTools;
 import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.model.Finding;
 import dev.langchain4j.prreviewer.model.ModelTier;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -29,7 +28,7 @@ public interface FindingDefender {
                  String debateContext);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.fixedForTools(catalog, scope, ModelTier.STANDARD);
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.fixedForTools(scope, ModelTier.STANDARD);
     }
 }

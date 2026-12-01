@@ -2,25 +2,17 @@ package dev.langchain4j.prreviewer.app;
 
 import dev.langchain4j.prreviewer.hitl.ReviewerConsole;
 import dev.langchain4j.prreviewer.observability.CostLedger;
-import io.quarkus.arc.Arc;
-import io.quarkus.arc.Unremovable;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.util.Optional;
 
 /**
  * The review in progress. Reviews run one at a time, so the per-review state lives in an application-scoped bean,
- * reachable from every thread the agents run on, parallel branches included. Static agent methods reach it through
- * {@link #get()}.
+ * reachable from every thread the agents run on, parallel branches included.
  */
 @ApplicationScoped
-@Unremovable
 public class ActiveReview {
 
     private ReviewRun run;
-
-    public static ActiveReview get() {
-        return Arc.container().instance(ActiveReview.class).get();
-    }
 
     public synchronized void start(ReviewRun run) {
         if (this.run != null) {

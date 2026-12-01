@@ -9,7 +9,6 @@ import dev.langchain4j.prreviewer.model.ApprovalDecision;
 import dev.langchain4j.prreviewer.model.Finding;
 import dev.langchain4j.prreviewer.model.ModelTier;
 import dev.langchain4j.prreviewer.model.ReportDraft;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -25,7 +24,7 @@ public interface ReportFinalizer {
     ReportDraft finalizeDraft(ApprovalDecision approval, ReportDraft reportDraft, List<Finding> activeFindings);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.fixed(catalog, scope, ModelTier.ECONOMY);
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.fixed(scope, ModelTier.ECONOMY);
     }
 }

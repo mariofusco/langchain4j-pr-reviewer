@@ -7,7 +7,6 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.model.ModelTier;
 import dev.langchain4j.prreviewer.model.RawFinding;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -25,7 +24,7 @@ public interface DesignReviewer {
     List<RawFinding> review(String reviewBundle);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.select(catalog, scope, "designReviewer", ModelTier.ECONOMY, ModelTier.STANDARD, Escalation::largeOrRefactoring);
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.select(scope, "designReviewer", ModelTier.ECONOMY, ModelTier.STANDARD, Escalation::largeOrRefactoring);
     }
 }

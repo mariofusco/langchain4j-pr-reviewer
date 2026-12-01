@@ -9,9 +9,10 @@ import java.util.List;
 
 /**
  * Keeps the agents stateless. Quarkus registers every agent as an AI service backed by the default chat memory
- * provider, and agents running outside a request context, the parallel and asynchronous ones, all use the memory id
- * "default": without this provider they would read each other's conversations. The memory it provides keeps nothing;
- * Quarkus still buffers the messages of one invocation, so tool loops see their own exchange.
+ * provider, with one memory per agent: without this provider an agent invoked again, in the next round of a loop, for
+ * the next debate or, off the request context, for the next review of the same process, would read its earlier
+ * conversations. The memory it provides keeps nothing; Quarkus still buffers the messages of one invocation, so tool
+ * loops see their own exchange.
  */
 @ApplicationScoped
 public class StatelessAgents {

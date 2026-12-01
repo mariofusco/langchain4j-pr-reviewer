@@ -8,7 +8,6 @@ import dev.langchain4j.prreviewer.keys.Keys;
 import dev.langchain4j.prreviewer.model.ModelTier;
 import dev.langchain4j.prreviewer.model.PrSummary;
 import dev.langchain4j.prreviewer.model.UsefulnessAssessment;
-import dev.langchain4j.prreviewer.models.ModelCatalog;
 import dev.langchain4j.prreviewer.models.ModelSelection;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
@@ -24,8 +23,8 @@ public interface UsefulnessAssessor {
     UsefulnessAssessment assess(String prOverview, PrSummary prSummary);
 
     @ChatModelSupplier
-    static ChatModel model(@CdiBean ModelCatalog catalog, AgenticScope scope) {
-        return ModelSelection.select(catalog, scope, "usefulnessAssessor", ModelTier.ECONOMY, ModelTier.STANDARD,
+    static ChatModel model(@CdiBean ModelSelection models, AgenticScope scope) {
+        return models.select(scope, "usefulnessAssessor", ModelTier.ECONOMY, ModelTier.STANDARD,
                 Escalation::featureOrRefactoring);
     }
 }

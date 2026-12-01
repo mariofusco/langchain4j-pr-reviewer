@@ -1,7 +1,6 @@
 package dev.langchain4j.prreviewer.github;
 
 import dev.langchain4j.prreviewer.model.PrRef;
-import io.quarkus.arc.Unremovable;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -57,7 +56,6 @@ import org.kohsuke.github.PagedIterable;
  * naming what could not be read.
  */
 @ApplicationScoped
-@Unremovable
 public class HubGitHubReads implements GitHubReads {
 
     static final int PAGE_SIZE = 100;
