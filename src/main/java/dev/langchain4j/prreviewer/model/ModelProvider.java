@@ -5,7 +5,9 @@ import java.util.Locale;
 /** The chat model provider; each tier maps to a named model configuration in {@code application.properties}. */
 public enum ModelProvider {
     ANTHROPIC("ANTHROPIC_API_KEY"),
-    OPENAI("OPENAI_API_KEY");
+    OPENAI("OPENAI_API_KEY"),
+    /** OpenAI models served by the EnMaaS gateway at {@code ENMAAS_BASE_URL}. */
+    ENMAAS("ENMAAS_KEY");
 
     private final String apiKeyVariable;
 

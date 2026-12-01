@@ -2,6 +2,7 @@ package dev.langchain4j.prreviewer.cli;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import dev.langchain4j.prreviewer.support.TestChatModels;
 import io.quarkus.test.junit.QuarkusTestProfile;
 import io.quarkus.test.junit.TestProfile;
 import io.quarkus.test.junit.main.LaunchResult;
@@ -17,11 +18,11 @@ import org.junit.jupiter.api.Test;
 @TestProfile(PrReviewerCliTest.Keys.class)
 class PrReviewerCliTest {
 
-    /** Placeholder keys, so that both providers count as available; the models are scripted anyway. */
+    /** Placeholder keys, so that the providers count as available; the models are scripted anyway. */
     public static class Keys implements QuarkusTestProfile {
         @Override
         public Map<String, String> getConfigOverrides() {
-            return Map.of("ANTHROPIC_API_KEY", "test", "OPENAI_API_KEY", "test");
+            return Map.of("ANTHROPIC_API_KEY", "test", "OPENAI_API_KEY", "test", "ENMAAS_KEY", "test");
         }
     }
 
@@ -61,6 +62,18 @@ class PrReviewerCliTest {
         assertThat(result.getOutput()).contains("langchain4j/langchain4j#6610: ").contains("overall")
                 .contains("Report and trace in");
         assertThat(Files.readString(out.resolve("langchain4j-langchain4j-6610/report.md"))).contains("**Verdict:**");
+    }
+
+    @Test
+    void review_runs_on_the_models_of_the_chosen_provider(QuarkusMainLauncher launcher) throws Exception {
+        Path out = Path.of("target/cli-test-output-enmaas");
+
+        LaunchResult result = launcher.launch("review", "langchain4j/langchain4j#6610", "--provider", "enmaas",
+                "--out", out.toString(), "--quiet");
+
+        assertThat(result.exitCode()).as(result.getErrorOutput()).isZero();
+        assertThat(Files.readString(out.resolve("langchain4j-langchain4j-6610/report.md")))
+                .contains("- prTriage: " + TestChatModels.modelName("openai", "enmaas-economy"));
     }
 
     @Test

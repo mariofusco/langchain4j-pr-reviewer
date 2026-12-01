@@ -14,7 +14,7 @@ import org.eclipse.microprofile.config.ConfigProvider;
 
 /**
  * The chat models of every provider and tier, configured in {@code application.properties} as named models
- * ({@code anthropic-economy}, ..., {@code openai-premium-tools}).
+ * ({@code anthropic-economy}, ..., {@code enmaas-premium-tools}).
  */
 @ApplicationScoped
 @Unremovable

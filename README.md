@@ -39,7 +39,7 @@ Without JBang, `java -jar target/langchain4j-pr-reviewer-1.0.0-SNAPSHOT-runner.j
 | Option | Default | Meaning |
 |---|---|---|
 | `--mode` | `auto` | `auto`, or `interactive`: clarifying questions before the review, approve, edit, contest, drop or reject after it |
-| `--provider` | `anthropic` | `anthropic` or `openai`; the tier table below maps the three model sizes to models |
+| `--provider` | `anthropic` | `anthropic`, `openai` or `enmaas` (OpenAI models through an EnMaaS gateway); the tier table below maps the three model sizes to models |
 | `--deep` | off | Escalate correctness and security reviews to the large model |
 | `--max-cost` | `2.0` | Soft cost cap in USD: past it, voting, debates and escalation are skipped; the review always completes |
 | `--decision-model` | `local` | `local` (System One API, `SYSTEM_ONE_BASE_URL`/`SYSTEM_ONE_MODEL_NAME`), `typesafe` (`TYPESAFE_API_KEY`) or `openrouter` (`OPENROUTER_API_KEY`) |
@@ -73,15 +73,22 @@ It completes the commands, the options, their values (`--mode`, `--provider`, `-
 Everything is configured in [`application.properties`](src/main/resources/application.properties) and can be overridden with environment variables or `-D` system properties:
 
 - `reviewer.*` are the defaults of the review options, shared by the CLI and the web form: `REVIEWER_PROVIDER=openai`, `REVIEWER_MAX_COST=1.0`, ...
-- The chat models are named configurations, one per provider and size: `anthropic-economy`, `anthropic-standard`, `anthropic-premium`, `openai-economy`, `openai-standard`, `openai-premium`, plus `openai-standard-tools` and `openai-premium-tools` for the agents that call tools. To use `gpt-5-mini` as the medium OpenAI model, for instance: `QUARKUS_LANGCHAIN4J_OPENAI_OPENAI_STANDARD_CHAT_MODEL_MODEL_NAME=gpt-5-mini`.
+- The chat models are named configurations, one per provider and size: `anthropic-economy`, `anthropic-standard`, `anthropic-premium`, `openai-economy`, `openai-standard`, `openai-premium`, plus `openai-standard-tools` and `openai-premium-tools` for the agents that call tools, and the same five as `enmaas-*`. To use `gpt-5-mini` as the medium OpenAI model, for instance: `QUARKUS_LANGCHAIN4J_OPENAI_OPENAI_STANDARD_CHAT_MODEL_MODEL_NAME=gpt-5-mini`.
 - The decision models are the named typesafe configurations `local`, `hosted` and `openrouter`. GitHub needs no configuration beyond the token: the hub4j client is built on first use.
-- Keys: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `TYPESAFE_API_KEY`, `OPENROUTER_API_KEY`, `GITHUB_TOKEN` (else `gh auth token`). The application starts with any subset of keys; a provider without its key is refused, by the CLI with the name of the missing variable.
+- Keys: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `ENMAAS_KEY` (with `ENMAAS_BASE_URL`), `TYPESAFE_API_KEY`, `OPENROUTER_API_KEY`, `GITHUB_TOKEN` (else `gh auth token`). The application starts with any subset of keys; a provider without its key is refused, by the CLI with the name of the missing variable.
 
 ## Running on OpenAI models
 
 ```sh
 export OPENAI_API_KEY=...
 pr-reviewer review owner/repo#123 --provider openai
+```
+
+The `enmaas` provider reaches OpenAI models through an EnMaaS gateway instead, with its own URL, key and model names (the `enmaas-*` configurations), so the two can be switched per review:
+
+```sh
+export ENMAAS_BASE_URL=... ENMAAS_KEY=...
+pr-reviewer review owner/repo#123 --provider enmaas
 ```
 
 The same three tiers map to the cheapest OpenAI models of each class (list prices of October 2026, per million tokens):

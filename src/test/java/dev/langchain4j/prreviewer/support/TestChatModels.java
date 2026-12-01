@@ -79,6 +79,41 @@ public class TestChatModels {
         return model("openai", "openai-premium-tools");
     }
 
+    @Produces
+    @ApplicationScoped
+    @ModelName("enmaas-economy")
+    ChatModel enmaasEconomy() {
+        return model("openai", "enmaas-economy");
+    }
+
+    @Produces
+    @ApplicationScoped
+    @ModelName("enmaas-standard")
+    ChatModel enmaasStandard() {
+        return model("openai", "enmaas-standard");
+    }
+
+    @Produces
+    @ApplicationScoped
+    @ModelName("enmaas-premium")
+    ChatModel enmaasPremium() {
+        return model("openai", "enmaas-premium");
+    }
+
+    @Produces
+    @ApplicationScoped
+    @ModelName("enmaas-standard-tools")
+    ChatModel enmaasStandardTools() {
+        return model("openai", "enmaas-standard-tools");
+    }
+
+    @Produces
+    @ApplicationScoped
+    @ModelName("enmaas-premium-tools")
+    ChatModel enmaasPremiumTools() {
+        return model("openai", "enmaas-premium-tools");
+    }
+
     /** The model name a named configuration uses, for instance {@code claude-haiku-5-5}. */
     public static String modelName(String provider, String configName) {
         return ConfigProvider.getConfig().getValue(

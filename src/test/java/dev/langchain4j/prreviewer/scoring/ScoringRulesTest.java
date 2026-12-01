@@ -150,7 +150,7 @@ class ScoringRulesTest {
     @Test
     void a_metric_is_applicable_when_most_voters_say_so() {
         List<MetricScore> notApplicable = new ArrayList<>(TestData.card(5.0, Verdict.COMMENT).metrics());
-        notApplicable.replaceAll(m -> m.metric() == Metric.API_AND_DOCS ? new MetricScore(m.metric(), false, 0, "n/a") : m);
+        notApplicable.replaceAll(m -> m.metric() == Metric.API_AND_DOCS ? new MetricScore(m.metric(), false, 0.0, "n/a") : m);
         ScoreCard na = new ScoreCard(notApplicable, Verdict.COMMENT, "", 0.8);
 
         ScoreCard result = ScoreCardVotingStrategy.aggregate(List.of(na, na, TestData.card(9.0, Verdict.APPROVE)));

@@ -63,7 +63,7 @@ public class EvalRunner implements Callable<Integer> {
     @Option(names = "--decision-model", description = "LOCAL, TYPESAFE or OPENROUTER (default: ${DEFAULT-VALUE})")
     DecisionProvider decisionModel = DecisionProvider.LOCAL;
 
-    @Option(names = "--provider", description = "ANTHROPIC or OPENAI (default: ${DEFAULT-VALUE})")
+    @Option(names = "--provider", description = "ANTHROPIC, OPENAI or ENMAAS (default: ${DEFAULT-VALUE})")
     ModelProvider provider = ModelProvider.ANTHROPIC;
 
     @Option(names = "--out", defaultValue = "eval/results")

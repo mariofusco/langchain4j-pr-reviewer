@@ -65,6 +65,36 @@ public class StructuredOutput {
         return openAi();
     }
 
+    @Produces
+    @ModelName("enmaas-economy")
+    ModelBuilderCustomizer<OpenAiChatModelBuilder> enmaasEconomy() {
+        return openAi();
+    }
+
+    @Produces
+    @ModelName("enmaas-standard")
+    ModelBuilderCustomizer<OpenAiChatModelBuilder> enmaasStandard() {
+        return openAi();
+    }
+
+    @Produces
+    @ModelName("enmaas-premium")
+    ModelBuilderCustomizer<OpenAiChatModelBuilder> enmaasPremium() {
+        return openAi();
+    }
+
+    @Produces
+    @ModelName("enmaas-standard-tools")
+    ModelBuilderCustomizer<OpenAiChatModelBuilder> enmaasStandardTools() {
+        return openAi();
+    }
+
+    @Produces
+    @ModelName("enmaas-premium-tools")
+    ModelBuilderCustomizer<OpenAiChatModelBuilder> enmaasPremiumTools() {
+        return openAi();
+    }
+
     private static ModelBuilderCustomizer<AnthropicChatModelBuilder> anthropic() {
         return builder -> builder.supportedCapabilities(Capability.RESPONSE_FORMAT_JSON_SCHEMA);
     }
